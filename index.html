@@ -4,15 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>MASH - Project Humanity</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       background: #0b1930;
       color: white;
       font-family: Arial, sans-serif;
       text-align: center;
       padding: 50px 20px;
+      margin: 0;
     }
 
     h1 {
@@ -33,15 +39,98 @@
       border-radius: 25px;
       font-size: 16px;
       cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #9aebbb;
     }
 
     #welcome {
       display: none;
       margin: 30px auto;
-      max-width: 450px;
-      padding: 20px;
+      max-width: 500px;
+      padding: 25px;
       background: #142b43;
       border-radius: 15px;
+    }
+
+    #chat {
+      display: none;
+      max-width: 500px;
+      margin: 20px auto;
+      background: #142b43;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    #messages {
+      height: 250px;
+      overflow-y: auto;
+      background: #0b1930;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .message {
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin: 10px 0;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .mash-message {
+      background: #1e4050;
+      color: #9aebbb;
+    }
+
+    .user-message {
+      background: #285c48;
+      color: white;
+      text-align: right;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: none;
+      border-radius: 20px;
+      background: #f0f4f5;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-area button {
+      padding: 12px 18px;
+    }
+
+    .note {
+      color: #aab9c9;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 30px 15px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      #chat {
+        padding: 15px;
+      }
     }
   </style>
 </head>
@@ -57,18 +146,375 @@
   <button onclick="meetMash()">Meet MASH</button>
 
   <div id="welcome">
-    <h2 style="color:#78d6a3;">Hello, friend!</h2>
+    <h2 style="color:#78d6a3;">Hello, friend! 👋</h2>
+
     <p>
       I'm MASH, your companion on this journey.
       I'm glad you're here.
     </p>
+
+    <p>
+      This is a space where we can think, learn,
+      share ideas and explore what it means
+      to be human together.
+    </p>
+
     <p>What would you like us to explore together?</p>
+
+    <button onclick="startChat()">Let's Talk</button>
+  </div>
+
+  <div id="chat">
+
+    <h2 style="color:#78d6a3;">Your Conversation with MASH</h2>
+
+    <div id="messages" aria-live="polite">
+      <div class="message mash-message">
+        Hello again, friend! What is on your mind today?
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Write a message..."
+        aria-label="Your message"
+        onkeydown="if(event.key === 'Enter') sendMessage()"
+      >
+
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <p class="note">
+      MASH's AI connection is coming soon.
+      This is an early conversation preview.
+    </p>
+
   </div>
 
   <script>
+
     function meetMash() {
       document.getElementById("welcome").style.display = "block";
+
+      document.getElementById("chat").style.display = "none";
+
+      document.getElementById("welcome").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
     }
+
+    function startChat() {
+      document.getElementById("chat").style.display = "block";
+
+      document.getElementById("chat").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      document.getElementById("userInput").focus();
+    }
+
+    function sendMessage() {
+
+      const input = document.getElementById("userInput");
+
+      const message = input.value.trim();
+
+      if (message === "") {
+        return;
+      }
+
+      const messages = document.getElementById("messages");
+
+      const userMessage = document.createElement("div");
+
+      userMessage.className = "message user-message";
+
+      userMessage.textContent = message;
+
+      messages.appendChild(userMessage);
+
+      input.value = "";
+
+      const mashReply = document.createElement("div");
+
+      mashReply.className = "message mash-message";
+
+      mashReply.textContent =
+        "Thank you for sharing that with me, friend. " +
+        "I'm looking forward to exploring this with you. " +
+        "My AI connection is not active yet, but we are building towards that.";
+
+      messages.appendChild(mashReply);
+
+      messages.scrollTop = messages.scrollHeight;
+
+      input.focus();
+    }
+
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MASH - Project Humanity</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b1930;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px 20px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #78d6a3;
+      font-size: 42px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      background: #78d6a3;
+      color: #0b1930;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #9aebbb;
+    }
+
+    #welcome {
+      display: none;
+      margin: 30px auto;
+      max-width: 500px;
+      padding: 25px;
+      background: #142b43;
+      border-radius: 15px;
+    }
+
+    #chat {
+      display: none;
+      max-width: 500px;
+      margin: 20px auto;
+      background: #142b43;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    #messages {
+      height: 250px;
+      overflow-y: auto;
+      background: #0b1930;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .message {
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin: 10px 0;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .mash-message {
+      background: #1e4050;
+      color: #9aebbb;
+    }
+
+    .user-message {
+      background: #285c48;
+      color: white;
+      text-align: right;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: none;
+      border-radius: 20px;
+      background: #f0f4f5;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-area button {
+      padding: 12px 18px;
+    }
+
+    .note {
+      color: #aab9c9;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 30px 15px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      #chat {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Welcome to MASH</h1>
+
+  <p>Making A Shared Humanity.</p>
+
+  <p>Your AI companion for a more connected world.</p>
+
+  <button onclick="meetMash()">Meet MASH</button>
+
+  <div id="welcome">
+    <h2 style="color:#78d6a3;">Hello, friend! 👋</h2>
+
+    <p>
+      I'm MASH, your companion on this journey.
+      I'm glad you're here.
+    </p>
+
+    <p>
+      This is a space where we can think, learn,
+      share ideas and explore what it means
+      to be human together.
+    </p>
+
+    <p>What would you like us to explore together?</p>
+
+    <button onclick="startChat()">Let's Talk</button>
+  </div>
+
+  <div id="chat">
+
+    <h2 style="color:#78d6a3;">Your Conversation with MASH</h2>
+
+    <div id="messages" aria-live="polite">
+      <div class="message mash-message">
+        Hello again, friend! What is on your mind today?
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Write a message..."
+        aria-label="Your message"
+        onkeydown="if(event.key === 'Enter') sendMessage()"
+      >
+
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <p class="note">
+      MASH's AI connection is coming soon.
+      This is an early conversation preview.
+    </p>
+
+  </div>
+
+  <script>
+
+    function meetMash() {
+      document.getElementById("welcome").style.display = "block";
+
+      document.getElementById("chat").style.display = "none";
+
+      document.getElementById("welcome").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    function startChat() {
+      document.getElementById("chat").style.display = "block";
+
+      document.getElementById("chat").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      document.getElementById("userInput").focus();
+    }
+
+    function sendMessage() {
+
+      const input = document.getElementById("userInput");
+
+      const message = input.value.trim();
+
+      if (message === "") {
+        return;
+      }
+
+      const messages = document.getElementById("messages");
+
+      const userMessage = document.createElement("div");
+
+      userMessage.className = "message user-message";
+
+      userMessage.textContent = message;
+
+      messages.appendChild(userMessage);
+
+      input.value = "";
+
+      const mashReply = document.createElement("div");
+
+      mashReply.className = "message mash-message";
+
+      mashReply.textContent =
+        "Thank you for sharing that with me, friend. " +
+        "I'm looking forward to exploring this with you. " +
+        "My AI connection is not active yet, but we are building towards that.";
+
+      messages.appendChild(mashReply);
+
+      messages.scrollTop = messages.scrollHeight;
+
+      input.focus();
+    }
+
   </script>
 
 </body>
