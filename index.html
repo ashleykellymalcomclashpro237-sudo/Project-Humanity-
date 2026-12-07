@@ -4,13 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#0b1930">
   <meta name="description" content="MASH - Making A Shared Humanity. A companion for a more connected world.">
 
   <title>MASH | Making A Shared Humanity</title>
 
   <style>
+    :root {
+      --green: #78d6a3;
+      --navy: #0b1930;
+      --panel: #142b43;
+      --panel-light: #1b354e;
+      --muted: #aab9c9;
+      --white: #ffffff;
+    }
+
     * {
       box-sizing: border-box;
       scroll-behavior: smooth;
@@ -18,17 +26,18 @@
 
     body {
       margin: 0;
-      background: #0b1930;
-      color: #ffffff;
+      background: var(--navy);
+      color: var(--white);
       font-family: Arial, sans-serif;
       line-height: 1.6;
     }
 
-    :root {
-      --green: #78d6a3;
-      --navy: #0b1930;
-      --panel: #142b43;
-      --muted: #aab9c9;
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
     }
 
     /* NAVIGATION */
@@ -37,12 +46,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 7%;
+      padding: 16px 7%;
       background: #101f36;
       border-bottom: 1px solid #263d53;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .logo {
@@ -52,79 +61,120 @@
       letter-spacing: 3px;
     }
 
-    nav a {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
       color: white;
       text-decoration: none;
-      margin-left: 24px;
       font-size: 14px;
     }
 
-    nav a:hover {
+    .nav-links a:hover {
       color: var(--green);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: white;
+      border: 1px solid #38516a;
+      border-radius: 8px;
+      padding: 7px 12px;
     }
 
     /* BUTTONS */
 
-    button {
+    .primary-btn {
       background: var(--green);
       color: var(--navy);
       border: none;
       padding: 13px 25px;
       border-radius: 25px;
-      font-size: 15px;
       font-weight: bold;
-      cursor: pointer;
       transition: 0.2s;
     }
 
-    button:hover {
-      background: #9aebbb;
+    .primary-btn:hover {
+      background: #a0edbd;
       transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #40566b;
+      padding: 9px 15px;
+      border-radius: 20px;
+    }
+
+    .secondary-btn:hover {
+      color: var(--green);
+      border-color: var(--green);
     }
 
     /* HERO */
 
     .hero {
       text-align: center;
-      padding: 100px 20px 90px;
+      padding: 105px 20px 95px;
       max-width: 900px;
       margin: auto;
     }
 
     .hero-label {
       color: var(--green);
-      letter-spacing: 3px;
-      font-size: 13px;
+      letter-spacing: 4px;
+      font-size: 12px;
       font-weight: bold;
     }
 
     .hero h1 {
-      font-size: 58px;
-      margin: 15px 0 5px;
       color: var(--green);
+      font-size: clamp(48px, 9vw, 76px);
+      margin: 15px 0 0;
+      letter-spacing: 5px;
     }
 
     .hero h2 {
-      font-size: 23px;
       font-weight: normal;
+      font-size: 23px;
       margin: 0 0 20px;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 17px;
       max-width: 620px;
       margin: 0 auto 30px;
     }
 
-    /* GENERAL SECTIONS */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 25px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* SECTIONS */
 
     section {
-      padding: 65px 20px;
+      padding: 70px 20px;
     }
 
     .section-content {
-      max-width: 850px;
+      max-width: 900px;
       margin: auto;
       text-align: center;
     }
@@ -136,25 +186,22 @@
 
     .section-content p {
       color: var(--muted);
-      font-size: 16px;
     }
 
     .about {
       background: #101f36;
     }
 
-    /* VALUES */
-
     .values {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-top: 30px;
+      margin-top: 35px;
     }
 
     .value-card {
       background: var(--panel);
-      padding: 24px 18px;
+      padding: 25px 18px;
       border-radius: 14px;
       border: 1px solid #28435b;
     }
@@ -167,70 +214,159 @@
       font-size: 14px;
     }
 
-    /* CHAT */
+    /* COMPANION */
 
     #companion {
       background: var(--navy);
     }
 
     #chat {
-      max-width: 600px;
-      margin: 30px auto 0;
+      max-width: 700px;
+      margin: 35px auto 0;
       background: var(--panel);
-      padding: 25px;
-      border-radius: 18px;
       border: 1px solid #28435b;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      background: #101f36;
+      border-bottom: 1px solid #28435b;
+    }
+
+    .chat-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      background: #245442;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .chat-identity h3 {
+      margin: 0;
+      color: var(--green);
+      font-size: 16px;
+    }
+
+    .chat-identity small {
+      color: var(--muted);
+      font-size: 11px;
     }
 
     #messages {
-      height: 280px;
+      height: 360px;
       overflow-y: auto;
+      padding: 20px;
       background: var(--navy);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 15px;
-      text-align: left;
     }
 
     .message {
-      padding: 11px 14px;
-      border-radius: 12px;
-      margin: 10px 0;
+      max-width: 85%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      margin: 12px 0;
       overflow-wrap: anywhere;
+      white-space: pre-wrap;
     }
 
     .mash-message {
       background: #1e4050;
-      color: #9aebbb;
+      color: #b4efce;
+      border-bottom-left-radius: 3px;
     }
 
     .user-message {
       background: #285c48;
       color: white;
-      text-align: right;
+      margin-left: auto;
+      border-bottom-right-radius: 3px;
     }
+
+    .message-time {
+      display: block;
+      font-size: 10px;
+      opacity: 0.65;
+      margin-top: 5px;
+    }
+
+    .typing {
+      color: var(--green);
+      font-size: 13px;
+      padding: 0 20px 12px;
+      display: none;
+    }
+
+    /* QUICK PROMPTS */
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px;
+      border-top: 1px solid #28435b;
+    }
+
+    .prompt-btn {
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid #40566b;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .prompt-btn:hover {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    /* INPUT */
 
     .input-area {
       display: flex;
       gap: 10px;
+      padding: 15px 18px;
+      background: #101f36;
     }
 
-    input {
+    .input-area input {
       flex: 1;
       min-width: 0;
-      padding: 14px;
-      border: none;
+      padding: 13px 17px;
+      border: 1px solid #40566b;
       border-radius: 25px;
       background: #f0f4f5;
-      font-size: 15px;
+      color: #172b3b;
       outline: none;
     }
 
+    .input-area input:focus {
+      border-color: var(--green);
+    }
+
+    .input-area button {
+      padding: 12px 22px;
+    }
+
     .note {
-      color: var(--muted);
-      font-size: 12px;
       text-align: center;
-      margin-top: 15px;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 0 15px 15px;
+      margin: 0;
     }
 
     /* FOOTER */
@@ -241,6 +377,7 @@
       padding: 30px 20px;
       color: var(--muted);
       border-top: 1px solid #263d53;
+      font-size: 13px;
     }
 
     footer strong {
@@ -254,17 +391,29 @@
         padding: 15px 5%;
       }
 
-      nav a {
-        margin-left: 10px;
-        font-size: 12px;
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: #101f36;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid #263d53;
+      }
+
+      .nav-links.open {
+        display: flex;
       }
 
       .hero {
         padding: 75px 20px;
-      }
-
-      .hero h1 {
-        font-size: 43px;
       }
 
       .hero h2 {
@@ -275,16 +424,25 @@
         grid-template-columns: 1fr;
       }
 
-      #chat {
-        padding: 15px;
+      #messages {
+        height: 330px;
+      }
+
+      .message {
+        max-width: 93%;
       }
 
       .input-area {
         gap: 6px;
+        padding: 12px;
       }
 
       .input-area button {
-        padding: 12px 17px;
+        padding: 10px 16px;
+      }
+
+      .chat-header {
+        padding: 14px;
       }
     }
   </style>
@@ -297,14 +455,21 @@
   <nav>
     <div class="logo">MASH</div>
 
-    <div>
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#companion">Companion</a>
     </div>
   </nav>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
 
   <header class="hero" id="home">
 
@@ -319,13 +484,19 @@
       understanding, learning and the shared human experience.
     </p>
 
-    <button onclick="document.getElementById('companion').scrollIntoView({behavior:'smooth'})">
-      Meet MASH
+    <button class="primary-btn"
+      onclick="document.getElementById('companion').scrollIntoView({behavior:'smooth'})">
+      Meet MASH →
     </button>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      Building something meaningful
+    </div>
 
   </header>
 
-  <!-- ABOUT SECTION -->
+  <!-- ABOUT -->
 
   <section class="about" id="about">
 
@@ -334,13 +505,13 @@
       <h2>More Than Technology</h2>
 
       <p>
-        Project Humanity is about exploring how intelligent
-        technology can make everyday life more meaningful.
+        Project Humanity explores how intelligent technology
+        can make everyday life more meaningful.
       </p>
 
       <p>
-        MASH is being developed as an AI companion that
-        brings conversation, assistance and personal growth
+        MASH is being developed as an AI companion bringing
+        conversation, assistance, learning and personal growth
         together in one connected experience.
       </p>
 
@@ -376,52 +547,92 @@
 
   </section>
 
-  <!-- COMPANION SECTION -->
+  <!-- COMPANION -->
 
   <section id="companion">
 
     <div class="section-content">
-
-      <h2>Start a Conversation</h2>
-
-      <p>
-        Every meaningful journey begins with a conversation.
-      </p>
-
+      <h2>Meet Your Companion</h2>
+      <p>Every meaningful journey begins with a conversation.</p>
     </div>
 
     <div id="chat">
 
-      <h3 style="color:#78d6a3; text-align:center;">
-        Your MASH Conversation
-      </h3>
+      <div class="chat-header">
+
+        <div class="chat-identity">
+          <div class="avatar">M</div>
+
+          <div>
+            <h3>MASH</h3>
+            <small>Making A Shared Humanity</small>
+          </div>
+        </div>
+
+        <button class="secondary-btn"
+          onclick="clearChat()">
+          Clear chat
+        </button>
+
+      </div>
 
       <div id="messages" aria-live="polite">
 
         <div class="message mash-message">
-          Hello, friend! 👋 I'm MASH.
+          Hello, friend! 👋
+
+          I'm MASH.
+
+          I'm here to explore ideas, support learning
+          and make meaningful conversations possible.
+
           What is on your mind today?
+          <span class="message-time">MASH · Just now</span>
         </div>
 
       </div>
 
-      <div class="input-area">
+      <div class="typing" id="typing">
+        MASH is thinking...
+      </div>
+
+      <div class="quick-prompts">
+        <button class="prompt-btn"
+          onclick="usePrompt('Tell me something inspiring.')">
+          ✨ Inspire me
+        </button>
+
+        <button class="prompt-btn"
+          onclick="usePrompt('Help me learn something new.')">
+          📚 Teach me
+        </button>
+
+        <button class="prompt-btn"
+          onclick="usePrompt('I have an idea I want to explore.')">
+          💡 Explore an idea
+        </button>
+      </div>
+
+      <form class="input-area" id="chatForm">
 
         <input
           type="text"
           id="userInput"
           placeholder="Write a message..."
           aria-label="Your message"
-          onkeydown="if(event.key === 'Enter') sendMessage()"
+          autocomplete="off"
+          maxlength="2000"
         >
 
-        <button onclick="sendMessage()">Send</button>
+        <button class="primary-btn" type="submit">
+          Send
+        </button>
 
-      </div>
+      </form>
 
       <p class="note">
-        This is an early conversation preview.
-        MASH's real AI connection is still under development.
+        Early prototype · Demonstration responses only.
+        Real AI integration is under development.
       </p>
 
     </div>
@@ -431,56 +642,174 @@
   <!-- FOOTER -->
 
   <footer>
-
     <p><strong>MASH</strong> | Making A Shared Humanity</p>
-
     <p>Created with a vision for a more connected world.</p>
-
     <p>© 2026 Project Humanity. Development in progress.</p>
-
   </footer>
 
   <!-- JAVASCRIPT -->
 
   <script>
 
-    function sendMessage() {
+    const messages = document.getElementById("messages");
+    const input = document.getElementById("userInput");
+    const typing = document.getElementById("typing");
+    const chatForm = document.getElementById("chatForm");
 
-      const input = document.getElementById("userInput");
+    let waiting = false;
 
-      const message = input.value.trim();
+    // MOBILE NAVIGATION
 
-      if (message === "") {
-        return;
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", open);
+      menuToggle.textContent = open ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // TIME
+
+    function currentTime() {
+      return new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    // ADD MESSAGE
+
+    function addMessage(text, sender) {
+
+      const message = document.createElement("div");
+
+      message.className = sender === "user"
+        ? "message user-message"
+        : "message mash-message";
+
+      message.textContent = text;
+
+      const time = document.createElement("span");
+
+      time.className = "message-time";
+      time.textContent =
+        (sender === "user" ? "You" : "MASH") +
+        " · " + currentTime();
+
+      message.appendChild(time);
+      messages.appendChild(message);
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // DEMONSTRATION REPLIES
+
+    function getDemoReply(message) {
+
+      const text = message.toLowerCase();
+
+      if (text.includes("hello") ||
+          text.includes("hi ") ||
+          text === "hi") {
+        return "Hello again, friend! 😊 What would you like us to explore together today?";
       }
 
-      const messages = document.getElementById("messages");
+      if (text.includes("project") ||
+          text.includes("idea")) {
+        return "I love exploring ideas. Every meaningful project begins with curiosity and a willingness to build. Tell me more about what you're imagining.";
+      }
 
-      const userMessage = document.createElement("div");
+      if (text.includes("learn") ||
+          text.includes("teach")) {
+        return "Learning is a journey, not a destination. Choose something that interests you, and let's break it down into manageable steps.";
+      }
 
-      userMessage.className = "message user-message";
+      if (text.includes("inspire") ||
+          text.includes("motivat")) {
+        return "Remember: meaningful change doesn't always begin with a big action. Sometimes it begins with one small decision to make things better.";
+      }
 
-      userMessage.textContent = message;
+      if (text.includes("sad") ||
+          text.includes("difficult") ||
+          text.includes("problem")) {
+        return "Thank you for sharing that with me. You don't have to figure everything out at once. We can take things one step at a time. What feels most important right now?";
+      }
 
-      messages.appendChild(userMessage);
+      if (text.includes("mash")) {
+        return "I'm MASH — Making A Shared Humanity. My purpose is to bring helpful conversation, learning and connection together. My real AI capabilities are still being developed.";
+      }
+
+      return "Thank you for sharing that with me, friend. That's something worth exploring. What would you like to understand or accomplish next?";
+    }
+
+    // SEND MESSAGE
+
+    function sendMessage(message) {
+
+      if (waiting) return;
+
+      const cleanMessage = message.trim();
+
+      if (!cleanMessage) return;
+
+      addMessage(cleanMessage, "user");
 
       input.value = "";
+      waiting = true;
 
-      const mashReply = document.createElement("div");
-
-      mashReply.className = "message mash-message";
-
-      mashReply.textContent =
-        "Thank you for sharing that with me, friend. " +
-        "I'm looking forward to exploring this with you. " +
-        "My AI connection is still being developed.";
-
-      messages.appendChild(mashReply);
+      typing.style.display = "block";
 
       messages.scrollTop = messages.scrollHeight;
 
-      input.focus();
+      setTimeout(() => {
 
+        typing.style.display = "none";
+
+        addMessage(getDemoReply(cleanMessage), "mash");
+
+        waiting = false;
+        input.focus();
+
+      }, 900);
+
+    }
+
+    chatForm.addEventListener("submit", event => {
+      event.preventDefault();
+      sendMessage(input.value);
+    });
+
+    // QUICK PROMPTS
+
+    function usePrompt(prompt) {
+      if (!waiting) {
+        sendMessage(prompt);
+      }
+    }
+
+    // CLEAR CONVERSATION
+
+    function clearChat() {
+
+      if (waiting) return;
+
+      messages.replaceChildren();
+
+      addMessage(
+        "Welcome back, friend! 👋 I'm MASH. What would you like to explore today?",
+        "mash"
+      );
+
+      input.focus();
     }
 
   </script>
