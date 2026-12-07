@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MASH - Project Humanity</title>
+
   <style>
     body {
       background: #0b1930;
@@ -31,13 +32,44 @@
       padding: 14px 28px;
       border-radius: 25px;
       font-size: 16px;
+      cursor: pointer;
+    }
+
+    #welcome {
+      display: none;
+      margin: 30px auto;
+      max-width: 450px;
+      padding: 20px;
+      background: #142b43;
+      border-radius: 15px;
     }
   </style>
 </head>
+
 <body>
+
   <h1>Welcome to MASH</h1>
+
   <p>Making A Shared Humanity.</p>
+
   <p>Your AI companion for a more connected world.</p>
-  <button>Meet MASH</button>
+
+  <button onclick="meetMash()">Meet MASH</button>
+
+  <div id="welcome">
+    <h2 style="color:#78d6a3;">Hello, friend!</h2>
+    <p>
+      I'm MASH, your companion on this journey.
+      I'm glad you're here.
+    </p>
+    <p>What would you like us to explore together?</p>
+  </div>
+
+  <script>
+    function meetMash() {
+      document.getElementById("welcome").style.display = "block";
+    }
+  </script>
+
 </body>
 </html>
